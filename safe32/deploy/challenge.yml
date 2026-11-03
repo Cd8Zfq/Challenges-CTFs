@@ -1,0 +1,41 @@
+# Fichier de definition pour CTFd (via ctfcli : ctf challenge install)
+name: "safe32"
+author: "maitre de chall"
+category: "pwn"
+description: |
+  Un service de messagerie minimaliste tourne sur le port distant.
+  Il semble bien peu prudent avec ce que vous lui envoyez...
+
+  Recuperez un shell, puis ouvrez le coffre qui traine dans le dossier.
+
+  nc HOST PORT
+
+  Note : binaire 32 bits. Pensez a la convention d'appel x86.
+
+value: 150
+type: standard
+
+flags:
+  - "flag{r3t2system_32bits_sur_la_p1le}"
+
+tags:
+  - pwn
+  - rop
+  - ret2libc
+  - x86
+
+files:
+  - chall
+  - vault.enc
+
+# Indices (a facturer en points si ta plateforme le permet)
+hints:
+  - content: "NX est active : pas de shellcode sur la pile. Mais system et une chaine /bin/sh sont deja dans le binaire."
+    cost: 10
+  - content: "En x86 (cdecl), les arguments ne passent PAS par les registres. L'argument de system s'empile apres l'adresse de retour."
+    cost: 20
+  - content: "Layout : [ system@plt ][ adresse de retour ][ &/bin/sh ]. Une fois le shell obtenu, utilisez crack.py et rockyou.txt sur vault.enc."
+    cost: 30
+
+state: hidden
+version: "0.1"
