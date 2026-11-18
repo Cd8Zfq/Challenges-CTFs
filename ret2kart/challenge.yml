@@ -1,0 +1,36 @@
+name: "ret2kart - Super Jumpio Kart (ret2win)"
+description: |
+  Le petit jeu de course de Jumpio contient une faille de format string
+  (le nom du power-up est passé à printf) et un débordement de pile
+  avec canary (read de 0x88 octets dans un buffer de 0x20). Le binaire
+  est non-PIE et expose une fonction win() qui lit le flag : fuyez le
+  canary, jouez les sept virages, puis transformez le débordement en
+  ret2win.
+
+  Inspiré de Super Jumpio Kart (HTB Stack Smash 2025), dont la solution
+  originale est un ret2libc.
+
+author: "ret2kart"
+category: pwn
+difficulty: easy
+tags:
+  - pwn
+  - ret2win
+  - format-string
+  - stack-overflow
+  - canary
+
+value: 300
+type: dynamic
+
+flags:
+  - type: static
+    content: "GCDxGLORY{c4n4ry_l34k_t0_r3t2w1n}"
+
+files:
+  - dist/ret2kart
+  - dist/README.md
+
+connection_info: "nc <host> 1337"
+
+version: "1.0"

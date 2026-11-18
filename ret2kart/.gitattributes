@@ -1,0 +1,17 @@
+# Keep LF endings for everything that runs or is parsed on Linux, even when
+# the repository is checked out on Windows.
+*.sh        text eol=lf
+Dockerfile  text eol=lf
+*.yml       text eol=lf
+*.yaml      text eol=lf
+Makefile    text eol=lf
+*.c         text eol=lf
+*.h         text eol=lf
+*.S         text eol=lf
+*.py        text eol=lf
+*.md        text eol=lf
+*.txt       text eol=lf
+
+# Build products.
+*.o         binary
+*.d         binary

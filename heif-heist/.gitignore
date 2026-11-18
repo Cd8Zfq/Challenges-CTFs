@@ -1,0 +1,9 @@
+build/
+dist/
+*.o
+*.d
+*.pam
+out/
+__pycache__/
+*.pyc
+.venv/

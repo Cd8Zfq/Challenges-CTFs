@@ -1,0 +1,10 @@
+build/
+build-cross/
+dist/
+.git/
+.github/
+__pycache__/
+*.pyc
+*.o
+*.d
+.venv/

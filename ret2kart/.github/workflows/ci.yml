@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential binutils python3
+
+      - name: Build
+        run: make
+
+      - name: Check challenge properties
+        run: |
+          readelf -h build/ret2kart | grep -q 'Type:.*EXEC'
+          readelf -lW build/ret2kart | grep -q 'GNU_RELRO'
+          readelf -d build/ret2kart | grep -q 'BIND_NOW'
+          nm -n build/ret2kart | grep -q ' win$'
+          nm -n build/ret2kart | grep -q ' kart_ret$'
+          objdump -d build/ret2kart | grep -q '%fs:0x28'
+          if readelf -n build/ret2kart | grep -Eqi 'IBT|SHSTK'; then
+            echo "CET must be disabled for the ret2win to work"
+            exit 1
+          fi
+          echo "non-PIE, Full RELRO, canary, CET disabled: ok"
+
+      - name: Test-suite (mock + real binary + e2e)
+        run: make test
+
+      - name: Docker image builds
+        run: docker build -t ret2kart:ci .
