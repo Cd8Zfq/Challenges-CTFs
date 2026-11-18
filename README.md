@@ -48,5 +48,5 @@ Flag `GCDxGLORY{...}`. Détails : [`heif-heist/README.md`](heif-heist/README.md)
 
 > Chaque sous-dossier contient le binaire, l'exploit de référence, les tests et le
 > write-up complet. Les `flag.txt` fournis sont des exemples ; le vrai flag est
-> injecté par la plateforme. Formats de flag : `GCDxGLORY{...}` pour ret2kart et
-> heif-heist, `flag{...}` pour safe32.
+> injecté par la plateforme. Format de flag : `GCDxGLORY{...}` pour les trois challenges (ret2kart,
+> heif-heist, safe32).
