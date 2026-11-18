@@ -4,7 +4,7 @@ Challenges pour le 21 novembre.
 
 | Challenge | Catégorie | Difficulté | Points | Thèmes |
 |---|---|---|---|---|
-| [safe32](safe32/) | pwn | — | 150 | ret2system · x86 · ret2libc · vault crack |
+| [safe32](safe32/) | pwn | medium | 150 | ret2system · x86 · ret2libc · vault crack |
 | [ret2kart](ret2kart/) | pwn | easy | 300 | format-string · canary · ret2win |
 | [heif-heist](heif-heist/) | pwn | medium | 500 | heap overflow · libheif · parsing d'image |
 
