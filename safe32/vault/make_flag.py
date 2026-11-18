@@ -10,7 +10,7 @@ Usage      : python3 make_flag.py
 import hashlib
 from Crypto.Cipher import AES
 
-FLAG = b"FLAG{r3t2system_0n_Th3_5t4ck}"
+FLAG = b"GCDxGLORY{r3t2system_0n_Th3_5t4ck}"
 PASSWORD = b"bullshit"   # present dans rockyou.txt, clin d'oeil a la box Safe
 
 # Derivation facon coffre : SHA-256 du mot de passe -> cle AES-256

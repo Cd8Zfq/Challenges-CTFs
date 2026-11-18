@@ -17,7 +17,7 @@ flag chiffré à casser en user normal (pas de privesc, pas de root).
    dossier. Sa clé dérive d'un mot de passe faible → bruteforce avec `rockyou`
    (`crack.py`) pour obtenir le flag.
 
-Flag : `FLAG{r3t2system_0n_Th3_5t4ck}`
+Flag : `GCDxGLORY{r3t2system_0n_Th3_5t4ck}`
 
 ---
 

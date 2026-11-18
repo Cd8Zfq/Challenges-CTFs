@@ -16,7 +16,7 @@ value: 150
 type: standard
 
 flags:
-  - "flag{r3t2system_32bits_sur_la_p1le}"
+  - "GCDxGLORY{r3t2system_0n_Th3_5t4ck}"
 
 tags:
   - pwn

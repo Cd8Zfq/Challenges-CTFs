@@ -23,7 +23,7 @@ for line in open(dict_path, "rb"):
         pad = dec[-1]
         if 1 <= pad <= 16 and dec.endswith(bytes([pad]) * pad):
             cand = dec[:-pad]
-            if cand.startswith(b"flag{"):
+            if cand.startswith(b"GCDxGLORY{"):
                 print(f"[+] Mot de passe : {pw.decode(errors='replace')}")
                 print(f"[+] Flag        : {cand.decode(errors='replace')}")
                 sys.exit(0)
