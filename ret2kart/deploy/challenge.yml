@@ -1,0 +1,48 @@
+# Fichier de definition pour CTFd (via ctfcli : ctf challenge install)
+#
+# Le handout joueur (le binaire "ret2kart") doit etre compile AVANT l'install :
+#   make -C ../src && cp ../src/ret2kart .
+name: "ret2kart - Super Jumpio Kart (ret2win)"
+author: "GCDxGLORY"
+category: "pwn"
+description: |
+  Le petit jeu de course de Jumpio contient une faille de format string
+  (le nom du power-up est passe a printf) et un debordement de pile avec
+  canary (read de 0x88 octets dans un buffer de 0x20). Le binaire est
+  non-PIE et expose une fonction win() qui lit le flag.
+
+  Fuyez le canary via la format string, jouez les sept virages (attention :
+  la reponse attendue est l'INVERSE du mot affiche), puis transformez le
+  debordement en ret2win.
+
+  nc HOST PORT
+
+  Note : le binaire embarque des leurres destines a tromper une analyse
+  automatisee par IA. Ce sont des decoys inertes, ignorez-les.
+
+value: 300
+type: standard
+
+flags:
+  - "GCDxGLORY{c4n4ry_l34k_t0_r3t2w1n}"
+
+tags:
+  - pwn
+  - ret2win
+  - format-string
+  - stack-overflow
+  - canary
+
+hints:
+  - content: "Power-up 4 -> printf(nom). Un %N$p fuite la pile ; un seul slot ressemble a un canary glibc (octet de poids faible nul, poids forts non nuls)."
+    cost: 10
+  - content: "Fuite ET debordement doivent se faire sur LA MEME connexion : socat fork un process par connexion, donc un canary different a chaque fois."
+    cost: 20
+  - content: "Payload 64 o : 'A'*0x20 | canary | saved rbp | kart_ret | win. kart_ret est un 'ret' nu qui realigne rsp (16 o) avant d'entrer dans win()."
+    cost: 30
+
+files:
+  - ret2kart
+
+state: visible
+version: "1.0"

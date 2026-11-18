@@ -1,0 +1,6 @@
+# artefacts de build locaux
+*.o
+ret2kart/src/ret2kart
+heif-heist/src/heifd
+**/__pycache__/
+*.pam

@@ -1,0 +1,48 @@
+# Fichier de definition pour CTFd (via ctfcli : ctf challenge install)
+#
+# Handout joueur a preparer AVANT l'install (binaire non commite) :
+#   make -C ../src && cp ../src/heifd .
+#   (mhif.h et sample.mhif sont deja presents dans ce dossier)
+name: "HEIF Heist - Alpha Overlay"
+author: "GCDxGLORY"
+category: "pwn"
+description: |
+  Un service de conversion d'images decode un conteneur HEIF-like (MHIF),
+  composite un overlay sur un canvas et renvoie une image PAM. Le chemin de
+  composition ALPHA du type derive IOVL contient un heap buffer overflow
+  (bug libheif de HeifPixelImage::overlay(), corrige upstream sans CVE).
+
+  Un seul fichier bien forme (33 octets de debordement) ecrase le callback
+  de post-traitement du contexte de decodage et le fait pointer vers
+  win_postprocess(), qui lit le flag et le copie dans l'image renvoyee.
+
+  nc HOST PORT
+
+value: 500
+type: standard
+
+flags:
+  - "GCDxGLORY{h34p_0v3rfl0w_1n_h31f_10v1_0v3rly}"
+
+tags:
+  - pwn
+  - heap
+  - heap-overflow
+  - libheif
+  - image-parsing
+
+hints:
+  - content: "Seul le chemin ALPHA (blend=1) deborde ; le chemin opaque est borne. Le melange de dx signe et de largeurs non signees fait ecrire |dx| pixels au-dela du canvas."
+    cost: 10
+  - content: "L'objet malloc juste apres le canvas est le contexte de decodage (48 o -> chunk de 64 o). Reconstruisez l'en-tete de chunk glibc, gardez le magic, puis ecrasez le pointeur postprocess."
+    cost: 20
+  - content: "win_postprocess est a une adresse fixe (non-PIE) : ./heifd --version l'affiche. dx=-11 donne 33 octets de debordement, pile ce qu'il faut jusqu'a label[0]."
+    cost: 30
+
+files:
+  - heifd
+  - mhif.h
+  - sample.mhif
+
+state: visible
+version: "1.0"

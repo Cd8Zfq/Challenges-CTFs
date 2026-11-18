@@ -1,0 +1,8 @@
+services:
+  heifd:
+    build:
+      context: ..                 # racine du challenge (pour voir src/ et deploy/)
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "1337:1337"
+    restart: unless-stopped
