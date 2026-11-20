@@ -12,12 +12,12 @@
 #    sudo ./deploy-vps.sh status     # etat des conteneurs
 #    sudo ./deploy-vps.sh logs NAME  # logs (ctf-safe32 | ctf-ret2kart | ctf-heif-heist)
 #
-#  IMPORTANT (pre-requis de fichiers) :
-#    Copier le projet ENTIER sur le VPS (rsync/scp), PAS un simple `git clone` :
-#    safe32/deploy/chall et safe32/deploy/vault_real.enc ne sont pas versionnes,
-#    et le binaire safe32 ne doit PAS etre recompile ici (son offset doit rester
-#    identique au binaire remis aux joueurs). Exemple de transfert depuis le PC :
-#      rsync -av --exclude '.git' ./Challenges-CTFs/ root@2.25.17.20:/opt/ctf/
+#  Mise en place sur le VPS (le depot PRIVE est auto-suffisant : binaires et
+#  coffres sont versionnes, un simple clone suffit) :
+#      git clone https://github.com/Cd8Zfq/Challenges-CTFs.git /opt/ctf
+#      cd /opt/ctf && ./deploy-vps.sh
+#    Le binaire safe32 'chall' est pre-compile et versionne : ne PAS le
+#    recompiler ici, son offset doit rester identique au binaire des joueurs.
 # =============================================================================
 set -euo pipefail
 
