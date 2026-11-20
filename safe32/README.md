@@ -18,9 +18,9 @@ flag chiffré à casser en user normal (pas de privesc, pas de root).
    (`GCDxGLORY{f4k3_vault___...}`) qui renvoie le joueur vers le service. Casser
    le coffre fourni ne donne donc **pas** les points : il faut pwn le serveur.
 4. Une fois le shell obtenu, le **vrai** coffre chiffré (`vault.enc`) traîne dans
-   le dossier **sur le serveur**. Le jail n'a ni python ni rockyou (et il est
-   bridé : 120 s, 5 PIDs, 10 % CPU), donc on l'exfiltre (`base64 vault.enc`), on
-   le décode chez soi, puis on le bruteforce avec `rockyou` (`crack.py`, posé à
+   le dossier **sur le serveur**. Le conteneur n'a ni python ni rockyou (et la
+   session est bornée à 120 s), donc on l'exfiltre (`base64 vault.enc`), on le
+   décode chez soi, puis on le bruteforce avec `rockyou` (`crack.py`, posé à
    côté du coffre, mot de passe `bullshit`) pour obtenir le vrai flag.
 
 Flag : `GCDxGLORY{r3t2system_0n_Th3_5t4ck}`
@@ -65,7 +65,7 @@ safe32/
 │   ├── exploit.py       # exploit de référence (pwntools)
 │   └── crack.py         # bruteforce du coffre (fourni aussi au joueur)
 └── deploy/
-    ├── Dockerfile         # redpwn/jail + base i386
+    ├── Dockerfile         # socat (fork) + base i386
     ├── docker-compose.yml
     ├── vault_real.enc     # VRAI coffre -> copié dans le jail (NON distribué)
     ├── vault.enc          # coffre LEURRE -> distribué au joueur (handout)
@@ -153,7 +153,9 @@ récupère avec son shell (ou l'écrit lui-même — c'est plus formateur).
 
 - Box d'origine : **Safe** (HackTheBox), writeup de byterussian —
   https://medium.com/@byterussian/hackthebox-write-up-safe-1a3cd35183c3
-- Infra de jail : **redpwn/jail** — https://github.com/redpwn/jail
+- Service réseau : **socat** (fork par connexion) sur base i386. (Note :
+  pwn.red/jail — https://github.com/redpwn/jail — a été écarté car son seccomp
+  arch-native SIGKILL les binaires 32 bits.)
 - Pour aller plus loin côté ROP : **ROP Emporium**, **Nightmare** (guyinatuxedo),
   **CTF Wiki**.
 

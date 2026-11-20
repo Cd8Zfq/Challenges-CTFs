@@ -122,11 +122,10 @@ ok "Images construites."
 log "Relance des conteneurs..."
 docker rm -f ctf-safe32 ctf-ret2kart ctf-heif-heist 2>/dev/null || true
 
-# safe32 : nsjail -> --privileged obligatoire ; service interne sur 5000
-docker run -d --name ctf-safe32 --restart unless-stopped --privileged \
-  -p "${SAFE32_PORT}:5000" ctf-safe32 >/dev/null
+# safe32 / ret2kart / heif-heist : socat fork sur 1337 interne
+docker run -d --name ctf-safe32 --restart unless-stopped \
+  -p "${SAFE32_PORT}:1337" ctf-safe32 >/dev/null
 
-# ret2kart / heif-heist : socat sur 1337 interne
 docker run -d --name ctf-ret2kart --restart unless-stopped \
   -p "${RET2KART_PORT}:1337" ctf-ret2kart >/dev/null
 docker run -d --name ctf-heif-heist --restart unless-stopped \

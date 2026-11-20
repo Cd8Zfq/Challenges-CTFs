@@ -1,7 +1,6 @@
 services:
   safe32:
     build: .
-    privileged: true          # requis par nsjail (redpwn/jail)
     ports:
-      - "1337:5000"           # le service ecoute sur 5000 dans le conteneur
+      - "1337:1337"           # socat ecoute sur 1337 dans le conteneur
     restart: unless-stopped
