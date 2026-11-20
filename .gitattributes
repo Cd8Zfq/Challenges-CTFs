@@ -1,0 +1,11 @@
+# Force LF on shell scripts and flag files: CRLF breaks `#!/bin/sh` shebangs
+# inside the Linux containers (socat EXEC fails with "No such file or directory").
+*.sh    text eol=lf
+flag.txt text eol=lf
+
+# Keep binary artefacts untouched.
+*.enc   binary
+*.mhif  binary
+chall   binary
+heifd   binary
+ret2kart binary

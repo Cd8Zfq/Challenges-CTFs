@@ -9,14 +9,17 @@
 FROM pwn.red/jail
 
 # Environnement i386 pour executer un binaire 32 bits
-COPY --from=i386/ubuntu:22.04 / /srv
+# (Ubuntu ne publie plus d'image i386 depuis 18.04 -> base Debian i386)
+COPY --from=i386/debian:12-slim / /srv
 
 # Le binaire vulnerable (doit etre compile AVANT le build : make -C ../src)
 COPY chall      /srv/app/run
 
-# Le coffre chiffre et le script de crack, dans l'environnement du joueur
-COPY vault.enc  /srv/app/vault.enc
-COPY crack.py   /srv/app/crack.py
+# Le VRAI coffre chiffre (vault_real.enc) va dans le jail sous le nom vault.enc.
+# Le handout distribue aux joueurs (deploy/vault.enc) est un LEURRE : ne jamais
+# le copier ici, sinon le vrai flag ne serait plus exclusif au serveur.
+COPY vault_real.enc  /srv/app/vault.enc
+COPY crack.py        /srv/app/crack.py
 
 ENV JAIL_TIME=120
 ENV JAIL_POW=0

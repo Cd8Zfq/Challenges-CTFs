@@ -13,9 +13,15 @@ flag chiffré à casser en user normal (pas de privesc, pas de root).
    buffer overflow.
 2. NX est activé → pas de shellcode. Mais le binaire contient déjà `system`
    (dans la PLT) et la chaîne `"/bin/sh"` → **ret2system**, sans fuite libc.
-3. Une fois le shell obtenu, un coffre chiffré (`vault.enc`) traîne dans le
-   dossier. Sa clé dérive d'un mot de passe faible → bruteforce avec `rockyou`
-   (`crack.py`) pour obtenir le flag.
+3. Le handout contient un `vault.enc` **leurre** : il se casse avec `rockyou`
+   (mot de passe `password`) mais révèle un **faux flag**
+   (`GCDxGLORY{f4k3_vault___...}`) qui renvoie le joueur vers le service. Casser
+   le coffre fourni ne donne donc **pas** les points : il faut pwn le serveur.
+4. Une fois le shell obtenu, le **vrai** coffre chiffré (`vault.enc`) traîne dans
+   le dossier **sur le serveur**. Le jail n'a ni python ni rockyou (et il est
+   bridé : 120 s, 5 PIDs, 10 % CPU), donc on l'exfiltre (`base64 vault.enc`), on
+   le décode chez soi, puis on le bruteforce avec `rockyou` (`crack.py`, posé à
+   côté du coffre, mot de passe `bullshit`) pour obtenir le vrai flag.
 
 Flag : `GCDxGLORY{r3t2system_0n_Th3_5t4ck}`
 
@@ -53,13 +59,16 @@ safe32/
 │   ├── chall.c          # code source du binaire vulnérable
 │   └── Makefile         # build 32 bits + vérif protections
 ├── vault/
-│   └── make_flag.py     # génère vault.enc (flag chiffré façon coffre)
+│   ├── make_flag.py     # génère le VRAI coffre (vrai flag, mdp bullshit)
+│   └── make_dummy.py    # génère le coffre LEURRE (faux flag, mdp password)
 ├── solve/
 │   ├── exploit.py       # exploit de référence (pwntools)
 │   └── crack.py         # bruteforce du coffre (fourni aussi au joueur)
 └── deploy/
     ├── Dockerfile         # redpwn/jail + base i386
     ├── docker-compose.yml
+    ├── vault_real.enc     # VRAI coffre -> copié dans le jail (NON distribué)
+    ├── vault.enc          # coffre LEURRE -> distribué au joueur (handout)
     └── challenge.yml      # définition CTFd (ctfcli)
 ```
 
@@ -78,11 +87,13 @@ Le Makefile vérifie les protections (`checksec`) et la présence de
 `system@plt`. Attendu : **NX enabled, No canary, No PIE**, et `system@plt`
 présent (garanti par `never_called()`).
 
-### 2. Générer le coffre
+### 2. Générer les coffres (vrai + leurre)
 
 ```bash
 pip install pycryptodome
-cd ../vault && python3 make_flag.py   # -> vault.enc
+cd ../vault
+python3 make_flag.py    # -> vault.enc        (VRAI coffre, vrai flag)
+python3 make_dummy.py   # -> vault_dummy.enc  (LEURRE, faux flag)
 ```
 
 ### 3. Tester l'exploit en local
@@ -97,25 +108,33 @@ cd solve && python3 exploit.py
 ### 4. Déployer
 
 ```bash
-# Rassembler les fichiers attendus par le Dockerfile
-cp src/chall vault/vault.enc solve/crack.py deploy/
+# Rassembler les fichiers attendus par le Dockerfile :
+#   - vault_real.enc : VRAI coffre, copié dans le jail (jamais distribué)
+#   - vault.enc      : coffre LEURRE, distribué au joueur
+cp src/chall solve/crack.py deploy/
+cp vault/vault.enc       deploy/vault_real.enc
+cp vault/vault_dummy.enc deploy/vault.enc
 cd deploy && docker compose up --build -d
 # Service exposé sur le port 1337
 ```
 
-> `rockyou.txt` n'est **pas** embarqué dans l'image (volumineux). Le joueur
-> l'uploade sur la box, ou tu l'ajoutes à `/srv/app/` dans le Dockerfile si tu
-> préfères le fournir.
+> `rockyou.txt` n'est **pas** embarqué dans l'image (volumineux), et le jail
+> n'a pas python : le crack se fait en local, après exfiltration du **vrai**
+> `vault.enc` via le shell (`base64 vault.enc`).
 
 ---
 
 ## Fichiers à distribuer aux joueurs
 
 - `chall` (le binaire)
-- `vault.enc` (le coffre)
+- `vault.enc` (le coffre **LEURRE** — faux flag)
 
-Ne **pas** distribuer : `chall.c`, `make_flag.py`, `exploit.py`.
-`crack.py` est à fournir (ou laisser le joueur l'écrire — c'est plus formateur).
+Ne **pas** distribuer : `vault_real.enc` (le vrai coffre — ça donnerait le vrai
+flag sans exploiter le binaire), `chall.c`, `make_flag.py`, `make_dummy.py`,
+`exploit.py`, ni une archive du dossier complet (comme l'ancien `safe32.zip`,
+qui contient le vrai `vault.enc`).
+`crack.py` est déposé à côté du vrai coffre sur le serveur : le joueur le
+récupère avec son shell (ou l'écrit lui-même — c'est plus formateur).
 
 ---
 

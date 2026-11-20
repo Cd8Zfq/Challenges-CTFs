@@ -24,6 +24,10 @@ tags:
   - ret2libc
   - x86
 
+# Le vault.enc distribue ici est un LEURRE (deploy/vault.enc) : crackable avec
+# rockyou mais il revele un faux flag. Le VRAI coffre (deploy/vault_real.enc)
+# n'existe que sur le serveur, dans le jail -> il faut exploiter le binaire pour
+# l'obtenir. Ne JAMAIS ajouter vault_real.enc a cette liste.
 files:
   - chall
   - vault.enc
@@ -34,7 +38,7 @@ hints:
     cost: 10
   - content: "En x86 (cdecl), les arguments ne passent PAS par les registres. L'argument de system s'empile apres l'adresse de retour."
     cost: 20
-  - content: "Layout : [ system@plt ][ adresse de retour ][ &/bin/sh ]. Une fois le shell obtenu, utilisez crack.py et rockyou.txt sur vault.enc."
+  - content: "Le vault.enc fourni est un LEURRE (il donne un faux flag). Le vrai coffre n'existe que sur le serveur : une fois le shell obtenu, exfiltrez-le (base64 vault.enc) et cassez-le chez vous avec crack.py + rockyou.txt."
     cost: 30
 
 state: hidden

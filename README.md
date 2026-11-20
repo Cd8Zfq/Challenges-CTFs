@@ -17,8 +17,9 @@ Challenges pour le 21 novembre.
 Service de messagerie en **x86 32 bits** qui utilise `gets()` → buffer overflow.
 NX actif, donc pas de shellcode : le binaire contient déjà `system` et la chaîne
 `"/bin/sh"` → **ret2system** sans fuite libc (en cdecl, l'argument passe par la
-pile, aucun gadget `pop` nécessaire). Une fois le shell obtenu, on casse un coffre
-chiffré (`vault.enc`) au dictionnaire (`crack.py` + rockyou). Inspiré de la box
+pile, aucun gadget `pop` nécessaire). Une fois le shell obtenu, on exfiltre un coffre
+chiffré (`vault.enc`, présent uniquement sur le serveur) et on le casse au
+dictionnaire (`crack.py` + rockyou). Inspiré de la box
 *Safe* (HackTheBox). Détails : [`safe32/README.md`](safe32/README.md).
 
 ## ret2kart — Super Jumpio Kart (ret2win)
