@@ -4,11 +4,4 @@ ret2kart/src/ret2kart
 heif-heist/src/heifd
 **/__pycache__/
 *.pam
-
-# Depot PRIVE et auto-suffisant pour le deploiement : les coffres (vrai +
-# leurre) et les binaires pre-compiles sont versionnes pour permettre un
-# `git clone` + ./deploy-vps.sh sans transfert manuel.
-#
-# /!\ NE JAMAIS rendre ce depot public ni le remettre aux joueurs : il contient
-#     les VRAIS flags, le vrai coffre (vault_real.enc) et les solutions.
 #     Seul le dossier handout/ (binaires + flag.txt/vault.enc LEURRES) se distribue.
